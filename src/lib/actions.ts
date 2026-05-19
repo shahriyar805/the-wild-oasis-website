@@ -74,14 +74,7 @@ async function checkReservationAuthErrors(
 
   // Authorization
   const guestBookings = await getBookings(session.user?.guestId);
-  const guestBookingIds = guestBookings.map((booking) => booking.id);
-  console.log("bookingId:", bookingId, "typeof bookingId:", typeof bookingId);
-  console.log(
-    "guestBookingIds:",
-    guestBookingIds,
-    "typeof guestBookingIds:",
-    typeof guestBookingIds,
-  );
+  const guestBookingIds = guestBookings.map((booking) => String(booking.id));
 
   if (!guestBookingIds.includes(bookingId))
     return {
