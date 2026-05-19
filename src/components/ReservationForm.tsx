@@ -2,7 +2,7 @@
 
 import { useReservation } from "@/contexts/useReservation";
 import { Cabin, ReservationData } from "@/interfaces";
-import { createReservation } from "@/lib/actions";
+// import { createReservation } from "@/lib/actions";
 import type { User } from "@auth/core/types";
 import { differenceInDays } from "date-fns";
 import SubmitButton from "./SubmitButton";
@@ -10,9 +10,10 @@ import SubmitButton from "./SubmitButton";
 interface ReservationFormProps {
   cabin: Cabin;
   user: User;
+  onReservation: (reservationData: ReservationData, formData: FormData) => void;
 }
 
-function ReservationForm({ cabin, user }: ReservationFormProps) {
+function ReservationForm({ cabin, user, onReservation }: ReservationFormProps) {
   const { range, resetRange } = useReservation();
   const { id: cabinId, maxCapacity, regularPrice, discount } = cabin;
 
@@ -29,10 +30,7 @@ function ReservationForm({ cabin, user }: ReservationFormProps) {
     cabinId,
   };
 
-  const createReservationWithData = createReservation.bind(
-    null,
-    reservationData,
-  );
+  const createReservationWithData = onReservation.bind(null, reservationData);
 
   return (
     <div className="scale-[1.01]">

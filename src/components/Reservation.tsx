@@ -4,6 +4,7 @@ import { Cabin } from "@/interfaces";
 import DateSelector from "./DateSelector";
 import ReservationForm from "./ReservationForm";
 import LoginMessage from "./LoginMessage";
+import { createReservation } from "@/lib/actions";
 
 interface ReservationProps {
   cabin: Cabin;
@@ -24,7 +25,11 @@ async function Reservation({ cabin }: ReservationProps) {
         bookedDates={bookedDates}
       />
       {session?.user ? (
-        <ReservationForm cabin={cabin} user={session.user} />
+        <ReservationForm
+          cabin={cabin}
+          user={session.user}
+          onReservation={createReservation}
+        />
       ) : (
         <LoginMessage />
       )}

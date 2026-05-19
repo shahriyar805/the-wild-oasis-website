@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { eachDayOfInterval, isWithinInterval } from "date-fns";
-import { Booking, Guest, Range } from "@/interfaces";
+import { eachDayOfInterval } from "date-fns";
+import { Booking, Guest } from "@/interfaces";
 import { supabase } from "./supabase";
 
 /////////////
@@ -263,16 +263,3 @@ export async function createGuest(newGuest: Guest | null | undefined) {
 //   }
 //   return data;
 // }
-
-export function isAlreadyBooked(range: Range, datesArr: Array<Date>) {
-  return (
-    range.from &&
-    range.to &&
-    datesArr.some((date) =>
-      isWithinInterval(date, {
-        start: range.from as Date,
-        end: range.to as Date,
-      }),
-    )
-  );
-}

@@ -2,7 +2,7 @@
 
 import { useReservation } from "@/contexts/useReservation";
 import { Cabin, Range, Settings } from "@/interfaces";
-import { isAlreadyBooked } from "@/lib/data-service";
+import { isAlreadyBooked } from "@/lib/booking-service";
 import { differenceInDays, isPast, isSameDay } from "date-fns";
 import { DayPicker } from "react-day-picker";
 import "react-day-picker/dist/style.css";
